@@ -1,7 +1,6 @@
 import 'package:bookly/core/utils/styles.dart';
 import 'package:bookly/features/home/presentation/manager/featured%20books%20cubit/featured_books_cubit.dart';
 import 'package:bookly/features/home/presentation/manager/newest%20books%20cubit/newest_books_cubit.dart';
-import 'package:bookly/features/home/presentation/manager/similar%20books%20cubit/similar_books_cubit.dart';
 import 'package:bookly/features/home/presentation/views/widgets/bestseller_listview_builder.dart';
 import 'package:bookly/features/home/presentation/views/widgets/books_listview_builder.dart';
 import 'package:bookly/features/home/presentation/views/widgets/custom_app_bar.dart';
@@ -18,7 +17,7 @@ class HomeViewBody extends StatelessWidget {
       child: RefreshIndicator(
         onRefresh: () async {
           BlocProvider.of<NewestBooksCubit>(context).getNewestBooks();
-          BlocProvider.of<FeaturedBooksCubit>(context).getFeaturedBooks();
+          await BlocProvider.of<FeaturedBooksCubit>(context).getFeaturedBooks();
         },
         child: const Column(
           crossAxisAlignment: .start,
